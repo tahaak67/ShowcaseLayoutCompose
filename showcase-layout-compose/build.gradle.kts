@@ -12,9 +12,13 @@ kotlin {
 
     android {
         namespace = "ly.com.tahaben.showcaselayoutcompose"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
-        // Matches the minimum required by Compose 1.12.
-        minSdk = 23
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
+        // Matches the minimum required by Compose 1.13.
+        minSdk = 24
     }
 
     jvm("desktop")
@@ -25,7 +29,15 @@ kotlin {
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName = "showcase-layout-compose"
-        browser()
+        browser {
+            testTask {
+                useKarma {
+                    useFirefoxHeadless()
+                }
+            }
+        }
+        // Compose UI tests need an executable so webpack bundles the Skiko runtime (CMP-4906).
+        binaries.executable()
     }
 
 
@@ -49,7 +61,7 @@ mavenPublishing {
     publishToMavenCentral()
     signAllPublications()
 
-    coordinates("ly.com.tahaben", "showcase-layout-compose", "1.3.0")
+    coordinates("ly.com.tahaben", "showcase-layout-compose", "1.4.0")
 
     pom {
         name.set("Showcase Layout Compose")

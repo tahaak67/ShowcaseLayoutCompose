@@ -1,22 +1,23 @@
 [versions]
-agp = "9.1.0"
+agp = "9.4.0"
 android-compileSdk = "37"
+android-compileSdkMinor = "1"
 android-minSdk = "24"
 #noinspection EditedTargetSdkVersion
 android-targetSdk = "36"
-androidx-activityCompose = "1.13.0"
+androidx-activityCompose = "1.13.1"
 androidx-appcompat = "1.8.0"
 androidx-constraintlayout = "2.2.2"
-androidx-core-ktx = "1.19.1"
+androidx-core-ktx = "1.20.0"
 androidx-espresso-core = "3.7.0"
 androidx-material = "1.14.0"
 androidx-test-junit = "1.3.0"
-compose = "1.12.1"
-compose-plugin = "1.12.2"
+compose = "1.13.1"
+compose-plugin = "1.13.0"
 junit = "4.13.2"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 mavenPublish = "0.37.0"
-versionUpdates = "1.1.1"
+versionUpdates = "1.1.2"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }

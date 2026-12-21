@@ -3,7 +3,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/tahaak67/ShowcaseLayoutCompose)](https://github.com/tahaak67/ShowcaseLayoutCompose/issues)
 [![GitHub stars](https://img.shields.io/github/stars/tahaak67/ShowcaseLayoutCompose)](https://github.com/tahaak67/ShowcaseLayoutCompose/stargazers)
 [![GitHub license](https://img.shields.io/github/license/tahaak67/ShowcaseLayoutCompose)](https://github.com/tahaak67/ShowcaseLayoutCompose/blob/main/LICENSE)
-[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.8.1-blue)](https://github.com/JetBrains/compose-multiplatform)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-v1.13.0-blue)](https://github.com/JetBrains/compose-multiplatform)
 ![badge-android](http://img.shields.io/badge/platform-android-3DDC84.svg)
 ![badge-ios](http://img.shields.io/badge/platform-ios-CDCDCD.svg)
 ![badge-desktop](http://img.shields.io/badge/platform-desktop-DB413D.svg)
@@ -65,6 +65,10 @@ implementation("ly.com.tahaben:showcase-layout-compose:{latest-version}")
 ```
 > Latest version ![Maven Central](https://img.shields.io/maven-central/v/ly.com.tahaben/showcase-layout-compose)
  or see [Releases](https://github.com/tahaben/showcase-layout-compose/releases).
+
+### Requirements
+
+- **Android:** `minSdk` 24 (Android 7.0) or higher, starting from version 1.4.0. This is the minimum required by Compose Multiplatform 1.13. If your app still supports API 23, stay on version 1.3.0.
 
 ## AI agent skill
 

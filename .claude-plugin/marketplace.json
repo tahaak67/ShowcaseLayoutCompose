@@ -1,0 +1,22 @@
+{
+  "name": "showcase-layout-compose",
+  "description": "Agent skill for the Showcase Layout Compose library",
+  "owner": {
+    "name": "Taha Ben Ashur",
+    "url": "https://github.com/tahaak67"
+  },
+  "plugins": [
+    {
+      "name": "showcase-layout-compose",
+      "source": "./",
+      "strict": false,
+      "description": "Teaches coding agents to build onboarding tours, coach marks and spotlights with ShowcaseLayout and TargetShowcaseLayout in Jetpack Compose and Compose Multiplatform.",
+      "version": "1.3.0",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/tahaak67/ShowcaseLayoutCompose",
+      "repository": "https://github.com/tahaak67/ShowcaseLayoutCompose",
+      "keywords": ["compose", "compose-multiplatform", "onboarding", "showcase", "spotlight", "coach-marks"],
+      "skills": ["./skills/showcase-layout-compose"]
+    }
+  ]
+}

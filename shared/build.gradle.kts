@@ -10,7 +10,11 @@ kotlin {
 
     android {
         namespace = "ly.com.tahaben.showcaselayoutcomposekmp.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         // Required for Compose Multiplatform resources on Android.
@@ -21,7 +25,15 @@ kotlin {
 
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
     wasmJs {
-        browser()
+        browser {
+            testTask {
+                useKarma {
+                    useFirefoxHeadless()
+                }
+            }
+        }
+        // Compose UI tests need an executable so webpack bundles the Skiko runtime (CMP-4906).
+        binaries.executable()
     }
 
     listOf(
