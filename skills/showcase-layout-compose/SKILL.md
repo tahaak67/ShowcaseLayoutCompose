@@ -1,10 +1,10 @@
 ---
 name: showcase-layout-compose
-description: Builds onboarding tours, coach marks, feature spotlights and "what's new" hints in Jetpack Compose and Compose Multiplatform apps with the ShowcaseLayoutCompose library (ly.com.tahaben:showcase-layout-compose) - ShowcaseLayout, TargetShowcaseLayout, Modifier.showcase, ShowcaseMsg, Arrow, showcaseItem, showGreeting, locked steps (canProceed/onProceed) and custom message cards. Use it whenever someone wants to highlight, showcase, spotlight, introduce or explain parts of a Compose UI to users (a first-run walkthrough, a guided tour, a "tap here" hint, a tooltip that dims the rest of the screen, an interactive tutorial step), even if they don't name the library, and whenever code imports ly.com.tahaben.showcase_layout_compose. Also use it to debug tours (stops early, highlight in the wrong place, invisible text), to write UI tests for tours, and to upgrade to 1.3.0.
+description: Builds onboarding tours, coach marks, feature spotlights and "what's new" hints in Jetpack Compose and Compose Multiplatform apps with the ShowcaseLayoutCompose library (ly.com.tahaben:showcase-layout-compose) - ShowcaseLayout, TargetShowcaseLayout, Modifier.showcase, ShowcaseMsg, Arrow, showcaseItem, showGreeting, locked steps (canProceed/onProceed) and custom message cards. Use it whenever someone wants to highlight, showcase, spotlight, introduce or explain parts of a Compose UI to users (a first-run walkthrough, a guided tour, a "tap here" hint, a tooltip that dims the rest of the screen, an interactive tutorial step), even if they don't name the library, and whenever code imports ly.com.tahaben.showcase_layout_compose. Also use it to debug tours (stops early, highlight in the wrong place, invisible text), to write UI tests for tours, and to upgrade to 1.4.0.
 license: Apache-2.0
 metadata:
   library: "ly.com.tahaben:showcase-layout-compose"
-  library-version: "1.3.0"
+  library-version: "1.4.0"
 ---
 
 # ShowcaseLayoutCompose
@@ -62,9 +62,12 @@ Look for these, and use what you find instead of assuming:
 | `colors = ShowcaseLayoutDefaults.colors(...)`, `advanceOnTargetTapOnly` (`isDarkLayout` deprecated) | 1.1.0 |
 | Custom composable messages `ShowcaseMsg { ... }` + `ShowcaseMsgScope`, locked steps `canProceed` / `onProceed`, `gravity` in `TargetShowcaseLayout`, correct highlight when the layout isn't at the window origin | 1.2.0 |
 | `Arrow.headSize` is `Dp` (**breaking**), spacing in dp, readable default text color, enter/exit durations honored, `lineThickness` deprecated on `TargetShowcaseLayout`, fix for modifiers chained before `.showcase()`, Top/Bottom arrows follow the message, first cutout placed on its target (no fly-in from the corner), `targetPadding` (4dp space around every target by default) | 1.3.0 |
+| No API changes. Built with Compose Multiplatform 1.13 and Kotlin 2.5.0; **Android needs `minSdk` 24 and `compileSdk` 37.1** | 1.4.0 |
 
-- **No dependency:** add `implementation("ly.com.tahaben:showcase-layout-compose:1.3.0")`, or a
+- **No dependency:** add `implementation("ly.com.tahaben:showcase-layout-compose:1.4.0")`, or a
   version-catalog entry if the project uses one. Add it to the module that owns the UI.
+- **Android `minSdk` below 24:** use 1.3.0 instead, which has the same API. Don't raise the app's
+  `minSdk` without asking the developer: it drops devices they support.
 - **Version too old for the request:** propose bumping it, explain why in one sentence, and mention
   the 1.3.0 `headSize` change if you cross it (see `references/api.md`). Don't write code against
   an API the project doesn't have. If the developer can't upgrade, `references/api.md` → "Older

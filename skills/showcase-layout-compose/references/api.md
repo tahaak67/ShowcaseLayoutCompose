@@ -1,4 +1,4 @@
-# ShowcaseLayoutCompose API reference (1.3.0)
+# ShowcaseLayoutCompose API reference (1.4.0)
 
 ## Contents
 - [Imports](#imports)
@@ -13,6 +13,7 @@
 - [Event listener](#event-listener)
 - [How a step advances](#how-a-step-advances)
 - [Message placement and size limits](#message-placement-and-size-limits)
+- [Migrating to 1.4.0](#migrating-to-140)
 - [Migrating to 1.3.0](#migrating-to-130)
 - [Older versions](#older-versions)
 
@@ -287,6 +288,20 @@ outside".
 | Custom card width | Measured at most screen − 33dp, then clamped on screen | Measured at most the same as text, then kept ≥ 54dp from the side edges |
 | Gap to the target | Text: 84dp to the text top-left (circle targets add radius + 18dp). Custom: 77.5dp to the near edge. | 54dp from the target edge, kept inside the screen |
 | Greeting | Centered | Centered |
+
+## Migrating to 1.4.0
+
+The API and behavior are the same as 1.3.0, so showcase code doesn't change. Only the build
+requirements do:
+
+| Requirement | 1.3.0 | 1.4.0 |
+|---|---|---|
+| Android `minSdk` | 23 | 24. Stay on 1.3.0 if the app supports API 23. |
+| Android `compileSdk` | 37 | 37.1: `compileSdk { version = release(37) { minorApiLevel = 1 } }` |
+| Compose Multiplatform | 1.12 | 1.13 |
+| Kotlin the library is built with | 2.4.21 | 2.5.0 (use 2.5.0+ for iOS and web targets) |
+
+Coming from 1.2.x or older, also apply the 1.3.0 changes below.
 
 ## Migrating to 1.3.0
 
